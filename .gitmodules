@@ -1,0 +1,6 @@
+[submodule "Third-Party/magic_enum"]
+	path = Third-Party/magic_enum
+	url = git@github.com:Neargye/magic_enum.git
+[submodule "Third-Party/yaml-cpp"]
+	path = Third-Party/yaml-cpp
+	url = git@github.com:jbeder/yaml-cpp.git

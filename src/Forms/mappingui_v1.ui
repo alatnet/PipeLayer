@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MappingUI_V1</class>
+ <widget class="QWidget" name="MappingUI_V1">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>961</width>
+    <height>450</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="grpMappings">
+     <property name="title">
+      <string>Mappings</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_4">
+      <item row="0" column="2">
+       <widget class="QLabel" name="lblMappingName">
+        <property name="text">
+         <string>Name:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2" rowspan="2" colspan="3">
+       <widget class="QToolBox" name="tbSourceTarget">
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="pgSource">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>0</y>
+           <width>657</width>
+           <height>291</height>
+          </rect>
+         </property>
+         <attribute name="label">
+          <string>Source</string>
+         </attribute>
+         <layout class="QGridLayout" name="gridLayout_3">
+          <item row="0" column="0">
+           <widget class="QTabWidget" name="tabSource">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <widget class="QWidget" name="tabSourceKeyboard">
+             <attribute name="title">
+              <string>Keyboard</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_5"/>
+            </widget>
+            <widget class="QWidget" name="tabSourceMouse">
+             <attribute name="title">
+              <string>Mouse</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_9"/>
+            </widget>
+            <widget class="QWidget" name="tabSourceTouchpad">
+             <attribute name="title">
+              <string>Touchpad</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_23"/>
+            </widget>
+            <widget class="QWidget" name="tabSourceTouchscreen">
+             <attribute name="title">
+              <string>Touchscreen</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_22"/>
+            </widget>
+            <widget class="QWidget" name="tabSourceDBus">
+             <attribute name="title">
+              <string>DBus</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_12">
+              <item row="2" column="0">
+               <widget class="QCheckBox" name="cbxSourceUseDBus">
+                <property name="maximumSize">
+                 <size>
+                  <width>50</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Use</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="tbxSourceDBus"/>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabSourceGamepad">
+             <attribute name="title">
+              <string>Gamepad</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_21"/>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="pgTarget">
+         <property name="geometry">
+          <rect>
+           <x>0</x>
+           <y>0</y>
+           <width>657</width>
+           <height>291</height>
+          </rect>
+         </property>
+         <attribute name="label">
+          <string>Targets</string>
+         </attribute>
+         <layout class="QGridLayout" name="gridLayout_2">
+          <item row="0" column="0">
+           <widget class="QTabWidget" name="tabTarget">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <widget class="QWidget" name="tabTargetKeyboard">
+             <attribute name="title">
+              <string>Keyboard</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_6"/>
+            </widget>
+            <widget class="QWidget" name="tabTargetMouse">
+             <attribute name="title">
+              <string>Mouse</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_10">
+              <item row="0" column="1">
+               <widget class="QPushButton" name="btnAddMouseEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Add</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="0">
+               <widget class="QComboBox" name="cbxMouseEvents"/>
+              </item>
+              <item row="0" column="2">
+               <widget class="QPushButton" name="btnRemoveMouseEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Remove</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0" colspan="3">
+               <widget class="QWidget" name="areaTargetMouse" native="true">
+                <layout class="QGridLayout" name="gridLayout_11"/>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabTargetTouchpad">
+             <attribute name="title">
+              <string>Touchpad</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_17">
+              <item row="0" column="0">
+               <widget class="QComboBox" name="cbxTouchpadEvents"/>
+              </item>
+              <item row="0" column="1">
+               <widget class="QPushButton" name="btnAddTouchpadEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Add</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QPushButton" name="btnRemoveTouchpadEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Remove</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0" colspan="3">
+               <widget class="QWidget" name="areaTargetTouchpad" native="true">
+                <layout class="QGridLayout" name="gridLayout_16"/>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabTargetTouchscreen">
+             <attribute name="title">
+              <string>Touchscreen</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_19">
+              <item row="0" column="0">
+               <widget class="QComboBox" name="cbxTouchscreenEvents"/>
+              </item>
+              <item row="0" column="1">
+               <widget class="QPushButton" name="btnAddTouchscreenEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Add</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QPushButton" name="btnRemoveTouchscreenEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Remove</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0" colspan="3">
+               <widget class="QWidget" name="areaTargetTouchscreen" native="true">
+                <layout class="QGridLayout" name="gridLayout_18"/>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabTargetDBus">
+             <attribute name="title">
+              <string>DBus</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_13">
+              <item row="0" column="2">
+               <widget class="QPushButton" name="btnTargetAddDBus">
+                <property name="text">
+                 <string>Add</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="3">
+               <widget class="QPushButton" name="btnTargetRemoveDBus">
+                <property name="text">
+                 <string>Remove</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1" colspan="3">
+               <widget class="QListWidget" name="listTargetDBus"/>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="tbxTargetDBus"/>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabTargetGamepad">
+             <attribute name="title">
+              <string>Gamepad</string>
+             </attribute>
+             <layout class="QGridLayout" name="gridLayout_15">
+              <item row="0" column="0">
+               <widget class="QComboBox" name="cbxGamepadEvents"/>
+              </item>
+              <item row="0" column="1">
+               <widget class="QPushButton" name="btnAddGamepadEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Add</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QPushButton" name="btnRemoveGamepadEvent">
+                <property name="maximumSize">
+                 <size>
+                  <width>100</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Remove</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0" colspan="3">
+               <widget class="QWidget" name="areaTargetGamepad" native="true">
+                <layout class="QGridLayout" name="gridLayout_14"/>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QPushButton" name="btnRemoveMapping">
+        <property name="text">
+         <string>Remove</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0" rowspan="2" colspan="2">
+       <widget class="QListWidget" name="listMappings">
+        <property name="editTriggers">
+         <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+        </property>
+        <property name="defaultDropAction">
+         <enum>Qt::DropAction::IgnoreAction</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QPushButton" name="btnAddMapping">
+        <property name="text">
+         <string>Add</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLineEdit" name="tbxMappingName"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
