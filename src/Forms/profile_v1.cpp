@@ -10,6 +10,9 @@ Profile_v1::Profile_v1(QWidget *parent)
     , profile(nullptr)
 {
     ui->setupUi(this);
+    connect(ui->tbxProfileName, &QLineEdit::textChanged, this, &Profile_v1::onTbxProfileNameTextChanged);
+    connect(ui->tbxProfileDescription, &QLineEdit::textChanged, this, &Profile_v1::onTbxProfileDescriptionTextChanged);
+    connect(ui->tbxProfileDescription, &QLineEdit::textChanged, this, &Profile_v1::onTbxProfileDescriptionTextChanged);
 
     ui->areaMapping->layout()->addWidget(this->mapping);
     mapping->show();
@@ -35,6 +38,7 @@ void Profile_v1::reset(){
     ui->grpTargetDevices->setChecked(false);
 
     ui->tbxProfileName->clear();
+    ui->tbxProfileDescription->clear();
 
     this->mapping->reset();
 }
@@ -43,6 +47,7 @@ void Profile_v1::load(ProfileBase *profileIn){
     this->profile = static_cast<ProfileV1*>(profileIn);
 
     ui->tbxProfileName->setText(this->profile->name);
+    if (this->profile->description) ui->tbxProfileDescription->setText(this->profile->description.value());
 
     if (this->profile->targetDevices)
         for (int i = 0; i < magic_enum::enum_integer(PipeLayer::eTargetDevices::SIZE); i++)
@@ -78,11 +83,19 @@ void Profile_v1::SetupCheckboxes(){
 //=======================================
 //SLOTS
 //=======================================
-void Profile_v1::on_tbxProfileName_textChanged(){
+void Profile_v1::onTbxProfileNameTextChanged(const QString &arg1){
     if (this->profile == nullptr) return;
 
-    this->profile->name = ui->tbxProfileName->text();
+    this->profile->name = arg1;
     emit profileNameChanged(this->profile->name);
+
+}
+
+void Profile_v1::onTbxProfileDescriptionTextChanged(const QString &arg1){
+    if (this->profile == nullptr) return;
+
+    if (!arg1.isEmpty()) this->profile->description = arg1;
+    else this->profile->description = std::nullopt;
 }
 
 void Profile_v1::on_targetDevices_clicked(bool toggle){
@@ -95,13 +108,21 @@ void Profile_v1::on_targetDevices_clicked(bool toggle){
 
     PipeLayer::eTargetDevices target = magic_enum::enum_value<PipeLayer::eTargetDevices>(targetID);
 
-    uint16_t data = this->profile->targetDevices->data;
+    uint16_t data = 0x00;
+
+    if (this->profile->targetDevices) data = this->profile->targetDevices->data;
 
     if (toggle)
         data |= ( 1 << targetID);
     else
         data &= ~(1 << targetID);
 
-    this->profile->targetDevices->data = data;
+    if (data != 0x00) {
+        this->profile->targetDevices = ProfileV1::uTargetDevices();
+        this->profile->targetDevices->data = data;
+    }
+    else this->profile->targetDevices = std::nullopt;
 }
 //=======================================
+
+

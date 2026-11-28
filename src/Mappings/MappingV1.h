@@ -19,6 +19,8 @@ public:
 
 public:
     uint getVersion() { return 1; }
+    bool isValid();
+    bool isEmpty();
 
 public:
     void deserialize(YAML::Node node);

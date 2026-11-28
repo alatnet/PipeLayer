@@ -3,6 +3,7 @@
 
 #include <QDir>
 #include <QTemporaryFile>
+#include <QMessageBox>
 
 #include "../Profiles/ProfileFactory.h"
 #include "../Profiles//ProfileV1.h"
@@ -73,8 +74,6 @@ void ProfileMain::RefreshProfiles(QVector<QPair<QString, QString>> profiles){
 }
 
 void ProfileMain::on_btnAddProfile_clicked(){
-    QDir profilesDir = QDir("/usr/share/inputplumber/profiles");
-
     //Dialog box
     ProfileAddDialog d(this);
     d.exec();
@@ -87,26 +86,18 @@ void ProfileMain::on_btnAddProfile_clicked(){
         YAML::Emitter emitter;
         emitter << profile.serialize();
 
-        //TODO
-        //generate random file name.
-        //QString dummyPath = "/tmp/";
-
-        //QFile dummy = QFile(dummyPath);
         QTemporaryFile dummy;
         if (dummy.open()){
             dummy.write(emitter.c_str());
             dummy.close();
+            dummy.setPermissions(
+                QFile::Permission::ReadOwner | QFile::Permission::WriteOwner |
+                QFile::Permission::ReadGroup | QFile::Permission::ReadOther
+            );
 
             //copy dummy profile to profile directory [requests admin]
-            QString execStr = "pkexec cp -u " + dummy.fileName() + " /usr/share/inputplumber/profiles/" + d.getFileName();
+            QString execStr = "pkexec cp -u " + dummy.fileName() + " /usr/share/inputplumber/profiles/" + d.getFileName() + ".yaml";
             system(execStr.toStdString().c_str());
-
-            //system("pkexec cp -u /tmp/profile.json /usr/share/inputplumber/profiles/profile.json");
-
-            //cleanup dummy file
-            //execStr = "rm " + dummyPath;
-            //system(execStr.toStdString().c_str());
-            //dummy.moveToTrash();
         }
 
         emit refreshProfiles();
@@ -114,58 +105,44 @@ void ProfileMain::on_btnAddProfile_clicked(){
 }
 
 void ProfileMain::on_btnRemoveProfile_clicked(){
-    QDir profilesDir = QDir("/usr/share/inputplumber/profiles");
-
     int index = this->ui->cbxProfilesYAML->currentIndex();
     QString filepathStr = this->ui->cbxProfilesYAML->itemData(index).toString();
-    QDir filepath = QDir(filepathStr);
+    QString profileName = this->ui->cbxProfilesYAML->currentText();
 
-    QFile file(filepathStr);
-    file.copy("");
+    QMessageBox msg(this);
+    msg.setText("Removal of profile is permanent.");
+    msg.setInformativeText("Are you sure you wish to remove \"" + profileName + "\"?");
+    msg.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+    msg.setDefaultButton(QMessageBox::No);
+    int ret = msg.exec();
 
-    QString execStr = "pkexec rm " + filepathStr;
-
-    system(execStr.toStdString().c_str());
-
-    emit refreshProfiles();
+    if (ret == QMessageBox::Yes){
+        QString execStr = "pkexec rm " + filepathStr;
+        system(execStr.toStdString().c_str());
+        emit refreshProfiles();
+    }
 }
 
 void ProfileMain::on_btnSaveProfile_clicked(){
-    QDir profilesDir = QDir("/usr/share/inputplumber/profiles");
-
     int index = this->ui->cbxProfilesYAML->currentIndex();
     QString filepathStr = this->ui->cbxProfilesYAML->itemData(index).toString();
-    QDir filepath = QDir(filepathStr);
 
     //save
     YAML::Emitter emitter;
     emitter << this->currProfile->serialize();
-
-    //TODO
-    //generate random file name.
-    //QString dummyPath = "/tmp/";
-
-    //QFile dummy = QFile(dummyPath);
     QTemporaryFile dummy;
     if (dummy.open()){
         dummy.write(emitter.c_str());
         dummy.close();
+        dummy.setPermissions(
+            QFile::Permission::ReadOwner | QFile::Permission::WriteOwner |
+            QFile::Permission::ReadGroup | QFile::Permission::ReadOther
+        );
 
         //copy dummy profile to profile directory [requests admin]
         QString execStr = "pkexec cp -u " + dummy.fileName() + " " + filepathStr;
         system(execStr.toStdString().c_str());
-
-        //cleanup dummy file
-        //execStr = "rm " + dummyPath;
-        //system(execStr.toStdString().c_str());
-        //dummy.moveToTrash();
-
-        //system("pkexec cp -u /tmp/profile.json /usr/share/inputplumber/profiles/profile.json");
     }
-
-    //copy profile to profile directory [requests admin]
-    //system("pkexec cp -u /tmp/profile.json /usr/share/inputplumber/profiles/profile.json");
-
     //reload
     emit refreshProfiles();
 

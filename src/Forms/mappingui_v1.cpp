@@ -335,7 +335,7 @@ void MappingUI_V1::on_sourceUI_Update(EventBase& event){
         ui->tbSourceTarget->setItemText(0, "Source");
     }
 
-    #undef CopyEvent(type)
+    #undef CopyEvent
 }
 
 void MappingUI_V1::on_keyboardTargetUI_Update(EventBase& event){
@@ -668,6 +668,9 @@ void MappingUI_V1::on_btnAddMapping_clicked(){
     ui->listMappings->addItem("New Mapping");
     ui->listMappings->setCurrentRow(this->profile->mappings.size()-1);
     ui->tbxMappingName->setText("New Mapping");
+
+    QModelIndex index = ui->listMappings->currentIndex();
+    this->on_listMappings_clicked(index);
 }
 
 #define AddTargetMapping(target, event) \

@@ -5,6 +5,7 @@
 
 #include <QString>
 #include <QVector>
+//#include <QMap>
 
 #include "ProfileBase.h"
 #include "../Mappings/MappingBase.h"
@@ -40,9 +41,12 @@ public:
     std::optional<uTargetDevices> targetDevices;
 
     QVector<MappingBase*> mappings;
+    //QMap<QString, MappingBase*> layers;
 
 public:
     uint getVersion(){ return 1; }
+    bool isValid();
+    bool isEmpty();
 
 public:
     void deserialize(YAML::Node node);

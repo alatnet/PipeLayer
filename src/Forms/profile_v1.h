@@ -28,7 +28,8 @@ public:
     void load(ProfileBase *profile);
 
 private slots:
-    void on_tbxProfileName_textChanged();
+    void onTbxProfileNameTextChanged(const QString &arg1);
+    void onTbxProfileDescriptionTextChanged(const QString &arg1);
     void on_targetDevices_clicked(bool toggle);
 
 signals:

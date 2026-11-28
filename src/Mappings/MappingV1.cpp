@@ -69,3 +69,20 @@ void MappingV1::clearTargets(){
     }
     this->targetsMap.clear();
 }
+
+bool MappingV1::isValid(){
+    //TODO
+    if (source == nullptr) return false;
+    if (!source->isValid()) return false;
+
+    for (QVector<EventBase*> targetVector : this->targetsMap.values()) //for each event type
+        for (EventBase* target : targetVector) //for each event in the list
+            if (!target->isValid()) return false;
+
+    //return !this->isEmpty();
+    return true;
+}
+
+bool MappingV1::isEmpty(){
+    return (source != nullptr) && (!source->isEmpty()) && !targetsMap.isEmpty();
+}

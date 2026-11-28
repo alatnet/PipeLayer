@@ -84,7 +84,9 @@ YAML::Node ProfileV1::serialize(){
     }
 
     for (MappingBase* map : mappings){
-        ret["mapping"].push_back(map->serialize());
+        if (map->isValid()){
+            ret["mapping"].push_back(map->serialize());
+        }
     }
 
     return ret;
@@ -94,4 +96,15 @@ void ProfileV1::clearMappings(){
     if (this->mappings.isEmpty()) return;
     for(MappingBase* m : this->mappings) delete m;
     mappings.clear();
+}
+
+bool ProfileV1::isValid(){
+    for(MappingBase* m : this->mappings)
+        if (!m->isValid()) return false;
+    //return !this->isEmpty();
+    return true;
+}
+
+bool ProfileV1::isEmpty(){
+    return mappings.isEmpty();
 }
